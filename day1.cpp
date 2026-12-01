@@ -16,37 +16,28 @@ int main() {
         occurences[id]++;
     }
 
-    std::vector<std::pair<std::uint64_t, std::uint64_t>> sortedIds;
+    std::vector<std::pair<std::uint64_t, std::uint64_t>> flatOccurrences;
 
     for (const auto [id, occurence] : occurences) {
-        sortedIds.push_back(std::make_pair(id, occurence));
+        flatOccurrences.emplace_back(std::make_pair(id, occurence));
     }
 
-    std::nth_element(
-        sortedIds.begin(),
-        sortedIds.begin() + 3,
-        sortedIds.end(),
+    std::sort(
+        flatOccurrences.begin(),
+        flatOccurrences.end(),
         [](const auto& lhs, const auto& rhs) {
             return lhs.second > rhs.second;
         });
 
-    std::cout << "Part 1:" << " ";
-    
-    std::cout << sortedIds[0].first *
-                sortedIds[1].first *
-                sortedIds[2].first << "\n";
+    auto part1 = flatOccurrences[0].first *
+                flatOccurrences[1].first * 
+                flatOccurrences[2].first;
 
-    std::nth_element(
-        sortedIds.begin(),
-        sortedIds.begin() + 3,
-        sortedIds.end(),
-        [](const auto& lhs, const auto& rhs) {
-            return lhs.second < rhs.second;
-        });
+    auto part2 = flatOccurrences.rbegin()[0].first *
+                 flatOccurrences.rbegin()[1].first * 
+                 flatOccurrences.rbegin()[2].first;
 
-    std::cout << "Part 2:" << " ";
-    
-    std::cout << sortedIds[0].first *
-                sortedIds[1].first *
-                sortedIds[2].first << "\n";
+    std::cout << "Part 1: " << part1 << "\n";
+    std::cout << "Part 2: " << part2 << "\n";
+
 }
